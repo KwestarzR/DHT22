@@ -5,28 +5,51 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/api")
 public class DataStoreController {
 
-    private final DataStore dataStore;
+    private final DataStoreRepository dataStoreRepository;
 
-    // Autowire DataStore
+    // Autowire the repository to fetch the data store from the database
     @Autowired
-    public DataStoreController(DataStore dataStore) {
-        this.dataStore = dataStore;
+    public DataStoreController(DataStoreRepository dataStoreRepository) {
+        this.dataStoreRepository = dataStoreRepository;
     }
 
-    // Endpoint to get the latest data (temperature, humidity)
+    @GetMapping("/summary")
+    public Map<String, Double> getDataSummary() {
+        Map<String, Double> summary = new HashMap<>();
+
+        // Fetch the DataStore (for example, we fetch by ID, you may adjust this as needed)
+        Optional<DataStore> dataStoreOptional = dataStoreRepository.findById(1L); // ID 1, adjust as needed
+
+        if (dataStoreOptional.isPresent()) {
+            DataStore dataStore = dataStoreOptional.get();
+            summary.put("maxTemp", dataStore.getMaxTemperature());
+            summary.put("maxHum", dataStore.getMaxHumidity());
+            summary.put("minTemp", dataStore.getMinTemperature());
+            summary.put("minHum", dataStore.getMinHumidity());
+            summary.put("avgTemp", dataStore.getAvgTemperature());
+            summary.put("avgHum", dataStore.getAvgHumidity());
+        }
+
+        return summary;
+    }
+
     @GetMapping("/data/temperature")
     public String getLatestDataTemperature() {
-        return dataStore.getTemperature();
+        Optional<DataStore> dataStoreOptional = dataStoreRepository.findById(1L); // ID 1, adjust as needed
+        return dataStoreOptional.map(DataStore::getTemperature).orElse("No Data");
     }
 
     @GetMapping("/data/humidity")
     public String getLatestDataHumidity() {
-        return dataStore.getHumidity();
+        Optional<DataStore> dataStoreOptional = dataStoreRepository.findById(1L); // ID 1, adjust as needed
+        return dataStoreOptional.map(DataStore::getHumidity).orElse("No Data");
     }
-
-
 }

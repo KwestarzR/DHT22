@@ -21,17 +21,18 @@ public class DataStore {
 
     private LocalDate date;
 
-    private double maxTemperature;
-    private double maxHumidity;
-    private double minTemperature;
-    private double minHumidity;
-    private double avgTemperature;
-    private double avgHumidity;
+    private Double maxTemperature;
+    private Double maxHumidity;
+    private Double minTemperature;
+    private Double minHumidity;
+    private Double avgTemperature;
+    private Double avgHumidity;
     private String temperature;
     private String humidity;
 
     @Transient
-    private static final int listSize = 1440;
+    private static final int listSize = 7200;
+//    private static final int listSize = 1440;
 
     @Transient
     private List<Double> temperatureMapper;
@@ -53,12 +54,12 @@ public class DataStore {
 
     public DataStore() {
         date = LocalDate.now();
-        maxTemperature = 0;
-        maxHumidity = 0;
-        minTemperature = 0;
-        minHumidity = 0;
-        avgTemperature = 0;
-        avgHumidity = 0;
+        maxTemperature = null;
+        maxHumidity = null;
+        minTemperature = null;
+        minHumidity = null;
+        avgTemperature = 0.0;
+        avgHumidity = 0.0;
         temperatureMapper = new ArrayList<>();
         humidityMapper = new ArrayList<>();
         sumTemp = 0;
@@ -95,10 +96,10 @@ public class DataStore {
             humidityMapper.set(index, varHum);
             countMeasurements++;
 
-            maxTemperature = (varTemp > maxTemperature) ? varTemp : maxTemperature;
-            minTemperature = (varTemp < minTemperature) ? varTemp : minTemperature;
-            maxHumidity = (varHum > maxHumidity) ? varHum : maxHumidity;
-            minHumidity = (varHum < minHumidity) ? varHum : minHumidity;
+            maxTemperature = (maxTemperature == null || varTemp > maxTemperature) ? varTemp : maxTemperature;
+            minTemperature = (minTemperature == null || varTemp < minTemperature) ? varTemp : minTemperature;
+            maxHumidity = (maxHumidity == null ||  varHum > maxHumidity) ? varHum : maxHumidity;
+            minHumidity = (minHumidity == null || varHum < minHumidity) ? varHum : minHumidity;
 
             sumTemp += varTemp;
             sumHum += varHum;

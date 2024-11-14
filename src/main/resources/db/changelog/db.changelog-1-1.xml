@@ -30,10 +30,10 @@
             <column name="avg_humidity" type="DOUBLE PRECISION">
                 <constraints nullable="true"/>
             </column>
-            <column name="temperature" type="VARCHAR(12800)">
+            <column name="temperature" type="TEXT">
                 <constraints nullable="true"/>
             </column>
-            <column name="humidity" type="VARCHAR(12800)">
+            <column name="humidity" type="TEXT">
                 <constraints nullable="true"/>
             </column>
         </createTable>

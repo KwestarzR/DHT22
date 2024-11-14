@@ -1,0 +1,15 @@
+services:
+  postgres:
+    container_name: DHT-Java 
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_DB: dht 
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: q1w2e3r4
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

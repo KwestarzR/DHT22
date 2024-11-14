@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="create-table-IMAGES" author="kwestarzR">
+        <createTable tableName="data_store">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" unique="true" nullable="false"/>
+            </column>
+            <column name="date" type="DATE">
+                <constraints nullable="true"/>
+            </column>
+            <column name="max_temperature" type="DOUBLE PRECISION">
+                <constraints nullable="true"/>
+            </column>
+            <column name="max_humidity" type="DOUBLE PRECISION">
+                <constraints nullable="true"/>
+            </column>
+            <column name="min_temperature" type="DOUBLE PRECISION">
+                <constraints nullable="true"/>
+            </column>
+            <column name="min_humidity" type="DOUBLE PRECISION">
+                <constraints nullable="true"/>
+            </column>
+            <column name="avg_temperature" type="DOUBLE PRECISION">
+                <constraints nullable="true"/>
+            </column>
+            <column name="avg_humidity" type="DOUBLE PRECISION">
+                <constraints nullable="true"/>
+            </column>
+            <column name="temperature" type="VARCHAR(12800)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="humidity" type="VARCHAR(12800)">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

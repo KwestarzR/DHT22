@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wykresy i Komfort Mikroklimatyczny</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" type="text/css" th:href="@{/styles.css}">
+
+</head>
+<body>
+<h1>Wykresy Temperatury, Wilgotności i Komfort Mikroklimatyczny</h1>
+
+<div class="container">
+    <div class="chart-container">
+        <h2>Temperatura</h2>
+        <canvas id="temperatureChart"></canvas>
+    </div>
+    <div class="chart-container">
+        <h2>Wilgotność</h2>
+        <canvas id="humidityChart"></canvas>
+    </div>
+</div>
+
+<div class="info-container">
+    <form id="archive-form">
+        <button type="submit">Pobierz wszystkie dane CSV</button>
+    </form>
+
+
+
+    <div class="info-box">
+        <h2>Komfort Mikroklimatyczny</h2>
+        <p id="comfortResult">Wartość komfortu mikroklimatycznego: -</p>
+    </div>
+</div>
+<script th:src="@{/scripts.js}" defer></script>
+</body>
+</html>

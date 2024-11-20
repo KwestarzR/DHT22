@@ -2,9 +2,11 @@ package dev.pp.dht22.datastore;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,6 +24,10 @@ public class DataStoreController {
 
     private DataStore fetchDataStoreForToday() {
         return dataStoreService.getDataStore();
+    }
+
+    private DataStore fetchDataStoreForDate(LocalDate localDate) {
+        return dataStoreService.getDataStoreByDate(localDate);
     }
 
     @GetMapping("/summary")
@@ -46,15 +52,15 @@ public class DataStoreController {
         return response;
     }
 
-    @GetMapping("/temperature")
-    public String getLatestDataTemperature() {
-        DataStore dataStore = fetchDataStoreForToday();
-        return dataStore.getTemperature().toString();
+    @GetMapping("/temperature/{date}")
+    public String getLatestDataTemperature(@PathVariable  String date) {
+        DataStore dataStore = fetchDataStoreForDate(LocalDate.parse(date));
+        return dataStore.getTemperature();
     }
 
-    @GetMapping("/humidity")
-    public String getLatestDataHumidity() {
-        DataStore dataStore = fetchDataStoreForToday();
-        return dataStore.getHumidity().toString();
+    @GetMapping("/humidity/{date}")
+    public String getLatestDataHumidity(@PathVariable String date) {
+        DataStore dataStore = fetchDataStoreForDate(LocalDate.parse(date));
+        return dataStore.getHumidity();
     }
 }

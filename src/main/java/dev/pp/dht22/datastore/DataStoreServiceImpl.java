@@ -31,6 +31,27 @@ public class DataStoreServiceImpl implements DataStoreService {
         return dataStore;
     }
 
+    @Override
+    public DataStore getDataStore() {
+        return dataStore;
+    }
+
+    @Override
+    public DataStore getDataStoreByDate(LocalDate date) {
+        DataStore archiveDataStore;
+        Optional<DataStore> existingDataStore = dataStoreRepository.findByDate(date);
+        if (existingDataStore.isPresent()) {
+            archiveDataStore = existingDataStore.get();
+            archiveDataStore.initializeFromDb();
+        }
+        else {
+            archiveDataStore = new DataStore();
+            archiveDataStore.setDate(date);
+            System.out.println("Date: " + date + "wasn't found in database");
+        }
+        return archiveDataStore;
+    }
+
 
 
     @Override
@@ -41,10 +62,7 @@ public class DataStoreServiceImpl implements DataStoreService {
         System.out.println("Added measurement for today: " + temperature + "°C, " + humidity + "%");
     }
 
-    @Override
-    public DataStore getDataStore() {
-        return dataStore;
-    }
+
 
 
     private int getIndexForCurrentMinute() {

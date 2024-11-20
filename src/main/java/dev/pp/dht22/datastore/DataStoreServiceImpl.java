@@ -15,12 +15,12 @@ public class DataStoreServiceImpl implements DataStoreService {
     @Autowired
     public DataStoreServiceImpl(DataStoreRepository dataStoreRepository) {
         this.dataStoreRepository = dataStoreRepository;
-        this.dataStore = initDateStoreByDate(LocalDate.now());
+        this.dataStore = initDateStoreForToday();
     }
 
 
-    private DataStore initDateStoreByDate(LocalDate date) {
-        Optional<DataStore> existingDataStore = dataStoreRepository.findByDate(date);
+    private DataStore initDateStoreForToday() {
+        Optional<DataStore> existingDataStore = dataStoreRepository.findByDate(LocalDate.now());
         if (existingDataStore.isPresent()) {
             dataStore = existingDataStore.get();
             dataStore.initializeFromDb();

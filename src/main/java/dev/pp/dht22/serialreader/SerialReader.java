@@ -1,22 +1,19 @@
 package dev.pp.dht22.serialreader;
 
-import dev.pp.dht22.datastore.DataStore;
-import dev.pp.dht22.datastore.DataStoreRepository;
 import com.fazecast.jSerialComm.SerialPort;
+import dev.pp.dht22.datastore.DataStoreService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-import javax.annotation.PostConstruct;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 
-@Service
+
+@Component
 public class SerialReader {
 
-    private final DataStoreRepository dataStoreRepository;
-    private DataStore dataStore;
+    private final DataStoreService dataStoreService;
 
     @Value("${serial.simulation}")
     private boolean serialSimulation;
@@ -29,30 +26,9 @@ public class SerialReader {
 
     private SerialPort serialPort;
 
-    public SerialReader(DataStoreRepository dataStoreRepository) {
-        this.dataStoreRepository = dataStoreRepository;
-    }
-
-    @PostConstruct
-    private void init() {
-        ensureDataStoreForToday();
-    }
-
-    private void ensureDataStoreForToday() {
-        LocalDate today = LocalDate.now();
-
-        if (dataStore == null || !dataStore.getDate().isEqual(today)) {
-            Optional<DataStore> existingDataStore = dataStoreRepository.findByDate(today);
-            if (existingDataStore.isPresent()) {
-                dataStore = existingDataStore.get();
-                dataStore.initializeFromDb();
-                System.out.println("DataStore for today already exists");
-            } else {
-                dataStore = new DataStore();
-                dataStoreRepository.save(dataStore);
-                System.out.println("Created new DataStore for today");
-            }
-        }
+    @Autowired
+    public SerialReader(DataStoreService dataStoreService) {
+        this.dataStoreService = dataStoreService;
     }
 
     private void initSerialPort() {
@@ -75,7 +51,7 @@ public class SerialReader {
         if (!serialSimulation) {
             readSerial();
         } else {
-            addMeasurement(22.34, 35.12);
+            simulateSerial();
         }
     }
 
@@ -86,7 +62,7 @@ public class SerialReader {
 
         if (serialPort.bytesAvailable() > 0) {
             byte[] readBuffer = new byte[serialPort.bytesAvailable()];
-            int numBytesRead = serialPort.readBytes(readBuffer, readBuffer.length);
+//            int numBytesRead = serialPort.readBytes(readBuffer, readBuffer.length);
 
             String data = new String(readBuffer).trim();
             System.out.println("Received data: " + data);
@@ -96,7 +72,7 @@ public class SerialReader {
                 if (values.length == 2) {
                     double temperature = Double.parseDouble(values[0]);
                     double humidity = Double.parseDouble(values[1]);
-                    addMeasurement(temperature, humidity);
+                    dataStoreService.addMeasurement(temperature, humidity);
 
                     // Close the serial port after the first successful read
                     closeSerialPort();
@@ -114,17 +90,15 @@ public class SerialReader {
         }
     }
 
-    private void addMeasurement(double temperature, double humidity) {
-        ensureDataStoreForToday();
-        int index = getIndexForCurrentMinute();
-        dataStore.addMeasurement(index, temperature, humidity);
-        dataStoreRepository.save(dataStore);
-        System.out.println("Added measurement for today: " + temperature + "°C, " + humidity + "%");
+    private void simulateSerial() {
+        double temperature = getRandomValue(18.00, 26.00);
+        double humidity = getRandomValue(28.00, 38.00);
+        dataStoreService.addMeasurement(temperature, humidity);
     }
 
-    private int getIndexForCurrentMinute() {
-        LocalDateTime now = LocalDateTime.now();
-        int currentMinuteOfDay = now.getHour() * 60 + now.getMinute();
-        return currentMinuteOfDay % 1440;
+    private static double getRandomValue(double min, double max) {
+        return ThreadLocalRandom.current().nextDouble(min, max);
     }
+
+
 }

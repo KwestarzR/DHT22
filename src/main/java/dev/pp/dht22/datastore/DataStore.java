@@ -52,6 +52,12 @@ public class DataStore {
     @Transient
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
+    @Transient
+    private Double latestTemperature;
+
+    @Transient
+    private Double latestHumidity;
+
     public DataStore() {
         date = LocalDate.now();
         maxTemperature = null;
@@ -92,6 +98,8 @@ public class DataStore {
 
     public void addMeasurement(int index, double varTemp, double varHum) {
         if (index >= 0 && index < listSize) {
+            latestTemperature = varTemp;
+            latestHumidity = varHum;
             temperatureMapper.set(index, varTemp);
             humidityMapper.set(index, varHum);
             countMeasurements++;

@@ -43,7 +43,7 @@ function calculateHumidex(temperature, humidity) {
 
 // Funkcja do pobierania danych z serwera
 function fetchData() {
-    fetch('/api/data') // Adres URL, z którego pobierasz dane
+    fetch('/api/data/latest') // Adres URL, z którego pobierasz dane
         .then(response => {
             if (!response.ok) {
                 throw new Error('Network response was not ok');

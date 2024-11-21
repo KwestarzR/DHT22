@@ -65,6 +65,21 @@ function fetchData() {
             document.getElementById('comfortResult').innerText = `Wartość komfortu mikroklimatycznego: ${comfortValue}`;
         })
         .catch(error => console.error('Error fetching data:', error));
+    fetch('/api/data/summary')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Could not get summary');
+            }
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById('maxTempField').innerText = `Max: ${data.maxTemp}`;
+            document.getElementById('minTempField').innerText = `Min: ${data.minTemp}`;
+            document.getElementById('avgTempField').innerText = `Avg: ${data.avgTemp}`;
+            document.getElementById('maxHumField').innerText = `Max: ${data.maxHum}`;
+            document.getElementById('minHumField').innerText = `Min: ${data.minHum}`;
+            document.getElementById('avgHumField').innerText = `Avg: ${data.avgHum}`;
+        })
 }
 
 // Function to convert JSON data to CSV format

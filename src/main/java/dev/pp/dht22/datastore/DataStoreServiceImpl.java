@@ -47,7 +47,7 @@ public class DataStoreServiceImpl implements DataStoreService {
         else {
             archiveDataStore = new DataStore();
             archiveDataStore.setDate(date);
-            System.out.println("Date: " + date + "wasn't found in database");
+            System.out.println("Date: " + date + " wasn't found in database");
         }
         return archiveDataStore;
     }

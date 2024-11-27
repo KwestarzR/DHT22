@@ -53,14 +53,73 @@ public class DataStoreController {
     }
 
     @GetMapping("/temperature/{date}")
-    public String getLatestDataTemperature(@PathVariable  String date) {
+    public String getDataTemperature(@PathVariable  String date) {
         DataStore dataStore = fetchDataStoreForDate(LocalDate.parse(date));
         return dataStore.getTemperature();
     }
 
     @GetMapping("/humidity/{date}")
-    public String getLatestDataHumidity(@PathVariable String date) {
+    public String getDataHumidity(@PathVariable String date) {
         DataStore dataStore = fetchDataStoreForDate(LocalDate.parse(date));
         return dataStore.getHumidity();
     }
+
+    @GetMapping("/temperature/today")
+    public String getDataTemperatureToday() {
+        DataStore dataStore = fetchDataStoreForToday();
+        return dataStore.getTemperature();
+    }
+
+    @GetMapping("/humidity/today")
+    public String getDataHumidityToday() {
+        DataStore dataStore = fetchDataStoreForToday();
+        return dataStore.getHumidity();
+    }
+
+    @GetMapping("/time")
+    public String getCsvHeaders() {
+        DataStore dataStore = fetchDataStoreForToday();
+        return dataStore.generateTimeIntervalsString();
+    }
+
+    @GetMapping("/temperature/{startDate}/{endDate}")
+    public Map<String, Object> getTemperatureRangeSimplified(
+            @PathVariable String startDate,
+            @PathVariable String endDate) {
+
+        // Parse the start and end dates
+        LocalDate start = LocalDate.parse(startDate);
+        LocalDate end = LocalDate.parse(endDate);
+
+        String timeIntervals = fetchDataStoreForToday().generateTimeIntervalsString();
+        Map<String, Object> response = new HashMap<>();
+        response.put("time", timeIntervals);
+
+        for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
+            DataStore dataStore = fetchDataStoreForDate(date);
+            response.put(date.toString(), dataStore.getTemperature());
+        }
+        return response;
+    }
+
+    @GetMapping("/humidity/{startDate}/{endDate}")
+    public Map<String, Object> getHumidityRangeSimplified(
+            @PathVariable String startDate,
+            @PathVariable String endDate) {
+
+        // Parse the start and end dates
+        LocalDate start = LocalDate.parse(startDate);
+        LocalDate end = LocalDate.parse(endDate);
+
+        String timeIntervals = fetchDataStoreForToday().generateTimeIntervalsString();
+        Map<String, Object> response = new HashMap<>();
+        response.put("time", timeIntervals);
+
+        for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
+            DataStore dataStore = fetchDataStoreForDate(date);
+            response.put(date.toString(), dataStore.getHumidity());
+        }
+        return response;
+    }
+
 }

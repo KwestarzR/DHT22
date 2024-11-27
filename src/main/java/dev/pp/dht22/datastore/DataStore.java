@@ -31,8 +31,9 @@ public class DataStore {
     private String humidity;
 
     @Transient
-    private static final int listSize = 7200;
-//    private static final int listSize = 1440;
+    private static final int listSize = 17280;
+//    private static final int listSize = 7200;
+
 
     @Transient
     private List<Double> temperatureMapper;
@@ -120,6 +121,30 @@ public class DataStore {
 
         }
     }
+
+    public String generateTimeIntervalsString() {
+        int intervalSeconds = 24 * 60 * 60 / listSize; // Calculate interval in seconds
+        StringBuilder timeIntervals = new StringBuilder();
+        int currentSeconds = 0;
+
+        for (int i = 0; i < listSize; i++) {
+            int hours = currentSeconds / 3600;
+            int minutes = (currentSeconds % 3600) / 60;
+            int seconds = currentSeconds % 60;
+
+            // Append formatted time to the StringBuilder
+            timeIntervals.append(String.format("%02d:%02d:%02d", hours, minutes, seconds));
+
+            if (i < listSize - 1) { // Avoid trailing comma
+                timeIntervals.append(", ");
+            }
+
+            currentSeconds += intervalSeconds; // Increment the time by the interval
+        }
+
+        return timeIntervals.toString();
+    }
+
 
 
 

@@ -6,7 +6,6 @@
     <title>Wykresy i Komfort Mikroklimatyczny</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" type="text/css" th:href="@{/styles.css}">
-
 </head>
 <body>
 <h1>Wykresy Temperatury, Wilgotności i Komfort Mikroklimatyczny</h1>
@@ -35,19 +34,31 @@
     </div>
 </div>
 
-
-<div class="info-container">
-    <form id="archive-form">
-        <button type="submit">Pobierz wszystkie dane CSV</button>
-    </form>
-
-
-
-    <div class="info-box">
-        <h2>Komfort Mikroklimatyczny</h2>
-        <p id="comfortResult">Wartość komfortu mikroklimatycznego: -</p>
+<div class="container">
+    <div class="chart-container">
+        <form id="archive-form-temp">
+            <label for="start-date-temp">Start Date:</label>
+            <input type="date" id="start-date-temp" required>
+            <label for="end-date-temp">End Date:</label>
+            <input type="date" id="end-date-temp" required>
+            <button type="submit">Pobierz dane CSV Temp</button>
+        </form>
+        <form id="archive-form-hum">
+            <label for="start-date-hum">Start Date:</label>
+            <input type="date" id="start-date-hum" required>
+            <label for="end-date-hum">End Date:</label>
+            <input type="date" id="end-date-hum" required>
+            <button type="submit">Pobierz dane CSV Hum</button>
+        </form>
+    </div>
+    <div class="chart-container">
+        <div>
+            <h2>Komfort Mikroklimatyczny</h2>
+            <p id="comfortResult">Wartość komfortu mikroklimatycznego: -</p>
+        </div>
     </div>
 </div>
+
 <script th:src="@{/scripts.js}" defer></script>
 </body>
 </html>

@@ -116,8 +116,8 @@ public class DataStoreController {
         response.put("time", timeIntervals);
 
         for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
-            DataStore dataStore = fetchDataStoreForDate(date);
-            response.put(date.toString(), dataStore.getHumidity());
+            DataStore dataStore1 = fetchDataStoreForDate(date);
+            response.put(date.toString(), dataStore1.getHumidity());
         }
         return response;
     }

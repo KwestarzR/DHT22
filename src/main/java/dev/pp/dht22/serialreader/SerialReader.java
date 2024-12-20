@@ -62,16 +62,16 @@ public class SerialReader {
 
         if (serialPort.bytesAvailable() > 0) {
             byte[] readBuffer = new byte[serialPort.bytesAvailable()];
-//            int numBytesRead = serialPort.readBytes(readBuffer, readBuffer.length);
-
+            int numBytesRead = serialPort.readBytes(readBuffer, readBuffer.length);
             String data = new String(readBuffer).trim();
             System.out.println("Received data: " + data);
 
+
             try {
                 String[] values = data.split(",");
-                if (values.length == 2) {
-                    double temperature = Double.parseDouble(values[0]);
-                    double humidity = Double.parseDouble(values[1]);
+                if (values.length >= 2) {
+                    double humidity = Double.parseDouble(values[0]);
+                    double temperature = Double.parseDouble(values[1]);
                     dataStoreService.addMeasurement(temperature, humidity);
 
                     // Close the serial port after the first successful read
@@ -91,8 +91,8 @@ public class SerialReader {
     }
 
     private void simulateSerial() {
-        double temperature = getRandomValue(18.00, 26.00);
-        double humidity = getRandomValue(28.00, 38.00);
+        double temperature = getRandomValue(22.50, 23.00);
+        double humidity = getRandomValue(36.00, 38.00);
         dataStoreService.addMeasurement(temperature, humidity);
     }
 

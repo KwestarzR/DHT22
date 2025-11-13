@@ -16,7 +16,6 @@ public class DataStoreController {
 
     private final DataStoreService dataStoreService;
 
-    // Autowire the repository to fetch the data store from the database
     @Autowired
     public DataStoreController(DataStoreService dataStoreService) {
         this.dataStoreService = dataStoreService;

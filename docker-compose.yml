@@ -1,7 +1,7 @@
 services:
   postgres:
     container_name: DHT-Java 
-    image: postgres:latest
+    image: postgres:17
     restart: always
     environment:
       POSTGRES_DB: dht 
